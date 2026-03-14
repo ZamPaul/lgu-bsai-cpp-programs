@@ -50,6 +50,14 @@ void hollowLeftTraingle(int length){
         }
         cout << '\n'; 
     }
+
+    // for(int i = 1; i<= length; i++){
+    //     for(int x = 1; x<=i; x++){
+    //         cout << "*";
+    //     }
+
+    //     cout << '\n'; 
+    // }
 }
 
 void star(int n) {
@@ -85,10 +93,10 @@ void star(int n) {
 
 int main(){
     int length;
-    cout << "Enter the length of the star: ";
+    cout << "Enter the length of the traingle: ";
 
     cin >> length;
-    star(length);
+    hollowLeftTraingle(length);
 
     return 0;
 }
