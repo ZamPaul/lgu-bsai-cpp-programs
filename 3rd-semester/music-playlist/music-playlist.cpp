@@ -171,7 +171,6 @@ class Playlist{
                 current->nextSong->prevSong = current->prevSong;
             }
 
-
             current->prevSong = nullptr;
             current->nextSong = nullptr;
             

@@ -19,7 +19,7 @@ void insertion_sort(char arr[], int n){
     }
 }
 
-void print_array(char arr[], int n){
+void print_array(int arr[], int n){
     for(int i=0; i<n; i++){
         cout << arr[i] << ", ";
     }
