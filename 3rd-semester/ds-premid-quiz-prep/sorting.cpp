@@ -48,6 +48,78 @@ void insertion_sort(int arr[], int size){
     }
 }
 
+int partition(int arr[], int st, int end){
+    int idx = st - 1;
+    for(int j = st; j<=end-1; j++){
+        if(arr[j] <= arr[end]){
+            idx++;
+            swap(arr[idx], arr[j]);
+        }
+    }
+
+    idx++;
+    swap(arr[idx], arr[end]);
+
+    return idx;
+}
+
+void quickSort(int arr[], int st, int end){
+    if(st >= end) return;
+    int pvIdx = partition(arr, st, end); 
+    quickSort(arr, st, pvIdx - 1);
+    quickSort(arr, pvIdx + 1, end);
+}
+
+void merge(int arr[], int st, int mid, int end){
+    int temp[end - st + 1];
+    int i = st;
+    int j = mid + 1;
+    int k = 0;
+
+    // Compare elements and merge them
+    while (i <= mid && j <= end) {
+        if (arr[i] <= arr[j]) {
+            temp[k] = arr[i];
+            i++;
+        }else {
+            temp[k] = arr[j];
+            j++;
+        }
+        k++;
+    }
+
+    // Copy remaining elements from left part
+    while (i <= mid) {
+        temp[k] = arr[i];
+        i++;
+        k++;
+    }
+
+    // Copy remaining elements from right part
+    while (j <= end) {
+        temp[k] = arr[j];
+        j++;
+        k++;
+    }
+
+    // Copy sorted elements back into original array
+    k = 0;
+    for (int i=st; i<=end; i++) {
+        arr[st + k] = temp[k];
+        k++;
+    }
+
+}
+
+void mergeSort(int arr[], int st, int end){
+    if(st >= end) return;
+
+    int mid = st + (end - st) / 2;
+    mergeSort(arr, st, mid);
+    mergeSort(arr, mid+1, end);
+    merge(arr, st, mid, end);
+}
+
 int main(){
     const int size = 10;
     int arr[size] = {12,1,3,89,76,20,2,100,22,5};
