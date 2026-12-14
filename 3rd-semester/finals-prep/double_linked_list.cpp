@@ -61,11 +61,6 @@ void insertHead(Node*& head, Node*& tail, int newValue){
     if(head == nullptr){
         head = newNode;
         tail = newNode;
-    }else if(head == tail){
-        newNode->next = head;
-        head->prev = newNode;
-        tail = head;
-        head = newNode;
     }else{
         newNode->next = head;
         head->prev = newNode;
@@ -78,11 +73,6 @@ void insertTail(Node*& head, Node*& tail, int newValue){
 
     if(head == nullptr){
         head = newNode;
-        tail = newNode;
-    }else if(head == tail){
-        newNode->prev = head;
-        head->next = newNode;
-        head = tail;
         tail = newNode;
     }else{
         newNode->prev = tail;
@@ -105,6 +95,11 @@ void insertAtPos(Node*& head, Node*& tail, int pos, int newValue){
     while(current != nullptr && i<pos){
         current = current->next;
         i++;
+    }
+
+    if(current == nullptr){
+        cout << "Position out of range\n";
+        return;
     }
 
     newNode->next = current;
