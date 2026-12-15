@@ -19,6 +19,8 @@ void printList(Node* head){
 
     cout << "NULL\n";
 }
+// time complexity:
+// best case: O(n), avg case: O(n), worst case: O(n)
 
 Node* searchNode(Node* head, int target){
     if(head == nullptr){
@@ -42,6 +44,8 @@ Node* searchNode(Node* head, int target){
     cout << "Target found\n";
     return current;
 }
+// time complexity:
+// best case: O(1), avg case: O(n), worst case: O(n)
 
 void insertAtHead(Node*& head, Node*& tail, int data){
     Node* newNode = new Node(data);
@@ -54,6 +58,8 @@ void insertAtHead(Node*& head, Node*& tail, int data){
         head = newNode;
     }
 }
+// time complexity:
+// best case: O(1), avg case: O(1), worst case: O(1)
 
 void insertAtTail(Node*& head, Node*& tail, int data){
     Node* newNode = new Node(data);
@@ -66,6 +72,8 @@ void insertAtTail(Node*& head, Node*& tail, int data){
         tail = newNode;
     }
 }
+// time complexity:
+// best case: O(1), avg case: O(1), worst case: O(1)
 
 void insertAtPos(Node*& head, Node*& tail, int pos, int data){
     Node* newNode = new Node(data);
@@ -90,6 +98,8 @@ void insertAtPos(Node*& head, Node*& tail, int pos, int data){
     newNode->next = current->next;
     current->next = newNode;
 }
+// time complexity:
+// best case: O(1), avg case: O(n), worst case: O(n)
 
 void deleteNode(Node*& head, int target){
     if(head == nullptr){
@@ -115,8 +125,25 @@ void deleteNode(Node*& head, int target){
     }
 
     Node* temp = current->next;
-    current->next = current->next->next;
+    current->next = temp->next;
     delete temp;
+}
+// time complexity:
+// best case: O(1), avg case: O(n), worst case: O(n)
+
+void reverseList(Node*& head) {
+    Node* prev = nullptr;
+    Node* curr = head;
+    Node* next = nullptr;
+
+    while (curr != nullptr) {
+        next = curr->next;  // Save the next node
+        curr->next = prev;  // Reverse the current node's pointer
+        prev = curr;        // Move prev one step forward
+        curr = next;        // Move curr one step forward
+    }
+
+    head = prev; // prev is the new head
 }
 
 int main(){
@@ -139,6 +166,10 @@ int main(){
     searchNode(head, 66);
 
     deleteNode(head, 55);
+    printList(head);
+
+    cout << "After reversing: \n";
+    reverseList(head);
     printList(head);
 
     return 0;

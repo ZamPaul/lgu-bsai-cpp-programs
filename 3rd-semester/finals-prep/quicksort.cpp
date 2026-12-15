@@ -7,13 +7,11 @@ int partition(int arr[], int st, int end){
     int idx = st - 1;
     for(int j = st; j<=end-1; j++){
         if(arr[j] <= arr[end]){
-            idx++;
-            swap(arr[idx], arr[j]);
+            swap(arr[++idx], arr[j]);
         }
     }
 
-    idx++;
-    swap(arr[idx], arr[end]);
+    swap(arr[++idx], arr[end]);
 
     return idx;
 }
@@ -24,6 +22,8 @@ void quickSort(int arr[], int st, int end){
     quickSort(arr, st, pvIdx - 1);
     quickSort(arr, pvIdx + 1, end);
 }
+// time complexity:
+// best case: O(nlogn), avg case: O(nlogn), worst case: O(n^2)
 
 int main(){
     int arr[6] = {12, 12, 1, 40, 35, 30};

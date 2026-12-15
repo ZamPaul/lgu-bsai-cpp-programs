@@ -7,21 +7,27 @@ using namespace std;
 void push(const int& size, int& top, int stack[], const int val){
     if(top == size){
         cout << "Stack is full\n";
-    }else{
-        top++;
-        stack[top] = val;
-        cout << val << " pushed to the stack\n";
+        return;
     }
+    top++;
+    stack[top] = val;
+    cout << val << " pushed to the stack\n";
 };
+// time complexity:
+// best case: O(1), avg case: O(1), worst case: O(1)
+// space complexity: 0(1)
 
 void pop(const int& size, int& top, int stack[]){
     if(top == -1){
         cout << "Stack is underflow\n";
-    }else{
-        cout << "Removing top element " << stack[top] << " from the stack\n";
-        top--;
+        return;
     }
+    cout << "Removing top element " << stack[top] << " from the stack\n";
+    top--;
 };
+// time complexity:
+// best case: O(1), avg case: O(1), worst case: O(1)
+// space complexity: 0(1)
 
 int peek(const int& size, int& top, int stack[]){
     if(top == -1){
@@ -30,17 +36,20 @@ int peek(const int& size, int& top, int stack[]){
         return stack[top];
     }
 };
+// time complexity:
+// best case: O(1), avg case: O(1), worst case: O(1)
+// space complexity: O(1)
 
 void display(const int& size, int& top, int stack[]){
     if(top == -1){
         cout << "Stack is empty\n";
-    }else{
-        cout << "Stack: ";
-        for(int i=0; i<size; i++){
-            cout << stack[i] << " ";
-        }
-        cout << "\n";
+        return;
     }
+    cout << "Stack: ";
+    for(int i=0; i<size; i++){
+        cout << stack[i] << " ";
+    }
+    cout << "\n";
 };
 
 int main(){

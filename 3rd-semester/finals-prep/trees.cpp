@@ -14,6 +14,8 @@ void inorder(Node* root) {
     cout << root->data << " ";
     inorder(root->right);
 }
+// time complexity:
+// best case: O(n), avg case: O(n), worst case: O(n)
 
 void preorder(Node* root) {
     if (!root) return;
@@ -21,6 +23,9 @@ void preorder(Node* root) {
     preorder(root->left);
     preorder(root->right);
 }
+// root -> left -> right
+// time complexity:
+// best case: O(n), avg case: O(n), worst case: O(n)
 
 void postorder(Node* root) {
     if (!root) return;
@@ -28,6 +33,9 @@ void postorder(Node* root) {
     postorder(root->right);
     cout << root->data << " ";
 }
+// left -> right -> root
+// time complexity:
+// best case: O(n), avg case: O(n), worst case: O(n)
 
 void levelOrder(Node* root) {
     if (!root) return;
@@ -41,6 +49,9 @@ void levelOrder(Node* root) {
         if (cur->right) q.push(cur->right);
     }
 }
+// root -> left -> right
+// time complexity:
+// best case: O(n), avg case: O(n), worst case: O(n)
 
 int main() {
     Node* root = new Node(1);

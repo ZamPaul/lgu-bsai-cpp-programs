@@ -51,6 +51,8 @@ void mergeSort(int arr[], int left, int right) {
         merge(arr, left, mid, right);
     }
 }
+// time complexity:
+// best case: O(nlogn), avg case: O(nlogn), worst case: O(nlogn)
 
 int main() {
 

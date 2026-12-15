@@ -28,6 +28,8 @@ void printList(Node* head){
 
     cout << "NULL\n";
 };
+// time complexity:
+// best case: O(n), avg case: O(n), worst case: O(n)
 
 // search
 Node* searchNode(Node* head, int target){
@@ -53,6 +55,8 @@ Node* searchNode(Node* head, int target){
     cout << "Target found\n";
     return current;
 } 
+// time complexity:
+// best case: O(1), avg case: O(n), worst case: O(n)
 
 // insertion: insertHead, insertTail, insertAtPos
 void insertHead(Node*& head, Node*& tail, int newValue){
@@ -67,6 +71,8 @@ void insertHead(Node*& head, Node*& tail, int newValue){
         head = newNode;
     }
 }
+// time complexity:
+// best case: O(1), avg case: O(1), worst case: O(1)
 
 void insertTail(Node*& head, Node*& tail, int newValue){
     Node* newNode = new Node(newValue);
@@ -80,6 +86,8 @@ void insertTail(Node*& head, Node*& tail, int newValue){
         tail = newNode;
     }
 }
+// time complexity:
+// best case: O(1), avg case: O(1), worst case: O(1)
 
 void insertAtPos(Node*& head, Node*& tail, int pos, int newValue){
     Node* newNode = new Node(newValue);
@@ -108,6 +116,8 @@ void insertAtPos(Node*& head, Node*& tail, int pos, int newValue){
     current->prev->next = newNode;
     current->prev = newNode;
 }
+// time complexity:
+// best case: O(1), avg case: O(n), worst case: O(n)
 
 // deletion
 void deleteNode(Node*& head, Node*& tail, int target){
@@ -139,6 +149,8 @@ void deleteNode(Node*& head, Node*& tail, int target){
 
     delete current;
 }
+// time complexity:
+// best case: O(1), avg case: O(n), worst case: O(n)
 
 // reverse
 void reverse(Node*& head, Node*& tail){
@@ -154,6 +166,8 @@ void reverse(Node*& head, Node*& tail){
     head = tail;
     tail = temp;
 }
+// time complexity:
+// best case: O(n), avg case: O(n), worst case: O(n)
 
 int main(){
     // dynamic memory allocation

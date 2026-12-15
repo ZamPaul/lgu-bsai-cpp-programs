@@ -9,6 +9,8 @@ void printArray(int arr[], int size){
     }
     cout << "\n";
 };
+// time complexity:
+// best case: O(n), avg case: O(n), worst case: O(n)
 
 void bubble_sort(int arr[], int size){
     for(int i=0; i<size-1; i++){
@@ -19,11 +21,13 @@ void bubble_sort(int arr[], int size){
         }
     }
 }
+// time complexity:
+// best case: O(n^2), avg case: O(n^2), worst case: O(n^2)
 
 void selection_sort(int arr[], int size){
     for(int i=0; i<size-1; i++){
         int min = i;
-        for(int j=i+1; i<size; j++){
+        for(int j=i+1; j<size; j++){
             if(arr[j] < arr[min]){
                 min = j;
             }
@@ -32,6 +36,8 @@ void selection_sort(int arr[], int size){
         swap(arr[min], arr[i]);
     }
 };
+// time complexity:
+// best case: O(n^2), avg case: O(n^2), worst case: O(n^2)
 
 void insertion_sort(int arr[], int size){
     for(int i=1; i<size; i++){
@@ -39,7 +45,6 @@ void insertion_sort(int arr[], int size){
         int j = i-1;
         
         while(j>=0 && arr[j] > key){
-            // arr[j+1] = arr[j];
             swap(arr[j+1], arr[j]);
             j--;
         }
@@ -47,6 +52,8 @@ void insertion_sort(int arr[], int size){
         arr[j+1] = key;
     }
 }
+// time complexity:
+// best case: O(n), avg case: O(n^2), worst case: O(n^2)
 
 int main(){
     const int size = 10;

@@ -17,6 +17,8 @@ Node* minNode(Node* n){
 
     return n;
 }
+// time complexity:
+// best case: O(1), avg case: O(log n), worst case: O(n)
 
 Node* maxNode(Node* n){
     while(n->right){
@@ -25,6 +27,8 @@ Node* maxNode(Node* n){
 
     return n;
 }
+// time complexity:
+// best case: O(1), avg case: O(log n), worst case: O(n)
 
 void destroy(Node* n){
     if(!n) return;
@@ -33,13 +37,18 @@ void destroy(Node* n){
 
     delete n;
 }
+// time complexity:
+// best case: O(n), avg case: O(n), worst case: O(n)
 
 Node* insert(Node* root, int data){
+    // base case
     if(!root) return new Node(data);
     if(data < root->data) root->left = insert(root->left, data);
     else if(data > root->data) root->right = insert(root->right, data);
     return root;
 }
+// time complexity:
+// best case: O(1), avg case: O(log n), worst case: O(n)
 
 void inOrder(Node* root){
     if(!root) return;
@@ -47,12 +56,16 @@ void inOrder(Node* root){
     cout << root->data << " ";
     inOrder(root->right);
 }
+// time complexity:
+// best case: O(n), avg case: O(n), worst case: O(n)
 
 bool search(Node* root, int key){
     if(!root) return false;
     if(root->data == key) return true;
     return root->data < key ? search(root->left, key) : search(root->right, key);
 }
+// time complexity:
+// best case: O(1), avg case: O(log n), worst case: O(n)
 
 void display(Node* root){
     cout << "Binary tree(ascending order): \n";
@@ -60,13 +73,14 @@ void display(Node* root){
 }
 
 int main(){    
-    // Node* root = new Node(20);
-    int arr[6] = {23, 45, 21, 2, 13, 45};
+    int arr[6] = {49, 45, 21, 2, 13, 45};
 
     Node* root = nullptr;
     for(int val : arr){
         root = insert(root, val);
     }
+
+    cout << root->data;
 
     display(root);
 
