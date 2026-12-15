@@ -20,6 +20,8 @@ int binary_search(int arr[], int size, int key){
 
     return -1;
 }
+// time complexity:
+// best case: O(1), avg case: O(logn), worst case: O(logn)
 
 int linear_search(int arr[], int size, int key){
     for(int i=0; i<size; i++){
@@ -30,3 +32,5 @@ int linear_search(int arr[], int size, int key){
 
     return -1;
 }
+// time complexity:
+// best case: O(1), avg case: O(n), worst case: O(n)
